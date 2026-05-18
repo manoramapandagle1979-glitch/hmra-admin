@@ -34,6 +34,14 @@ export interface InternalLinkEntry {
 // Report status enum
 export type ReportStatus = 'draft' | 'published';
 
+// Licensing prices
+export interface Prices {
+  single?: number;
+  team?: number;
+  enterprise?: number;
+  dataPack?: number;
+}
+
 // Predefined section keys
 export type ReportSectionKey = 'marketDetails' | 'tableOfContents' | 'keyPlayers';
 
@@ -200,6 +208,20 @@ export interface Report {
   updatedAt: string;
   deletedAt?: string; // ISO timestamp when report was soft-deleted
   author: UserReference; // System author (who created in admin)
+
+  // Extended classification & pricing fields
+  excerpt?: string;
+  industry?: string;
+  tags?: string[];
+  code?: string | null;
+  study_period?: string;
+  base_year?: number | null;
+  year_start?: number | null;
+  year_end?: number | null;
+  cagr?: number | null;
+  prices?: Prices;
+  segmentation?: string;
+  methodology?: string;
 }
 
 // List filters
@@ -252,6 +274,20 @@ export interface ReportFormData {
   isFeatured?: boolean;
   internalNotes?: string;
   internalLinks?: InternalLinkEntry[];
+
+  // Extended classification & pricing fields
+  excerpt?: string;
+  industry?: string;
+  tags?: string[];
+  code?: string | null;
+  study_period?: string;
+  base_year?: number | null;
+  year_start?: number | null;
+  year_end?: number | null;
+  cagr?: number | null;
+  prices?: Prices;
+  segmentation?: string;
+  methodology?: string;
 
   // Note: These fields are auto-managed and should NOT be in form data:
   // - id (auto-generated)

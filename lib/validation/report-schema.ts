@@ -193,6 +193,28 @@ export const reportFormSchema = z
       )
       .optional()
       .default([]),
+
+    // Extended classification & pricing fields
+    excerpt: z.string().optional().default(''),
+    industry: z.string().max(255).optional().default(''),
+    tags: z.array(z.string()).optional().default([]),
+    code: z.string().max(100).nullable().optional(),
+    study_period: z.string().max(50).optional().default(''),
+    base_year: z.number().int().min(1900).max(2100).nullable().optional(),
+    year_start: z.number().int().min(1900).max(2100).nullable().optional(),
+    year_end: z.number().int().min(1900).max(2100).nullable().optional(),
+    cagr: z.number().min(0).max(1000).nullable().optional(),
+    prices: z
+      .object({
+        single: z.number().min(0).default(0),
+        team: z.number().min(0).default(0),
+        enterprise: z.number().min(0).default(0),
+        dataPack: z.number().min(0).default(0),
+      })
+      .optional()
+      .default({ single: 0, team: 0, enterprise: 0, dataPack: 0 }),
+    segmentation: z.string().optional().default(''),
+    methodology: z.string().optional().default(''),
   })
   .refine(
     data => {
@@ -209,6 +231,23 @@ export const reportFormSchema = z
     {
       message: 'Discounted price cannot be greater than regular price',
       path: ['discountedPrice'],
+    }
+  )
+  .refine(
+    data => {
+      // If both year_start and year_end are provided, year_start must be < year_end
+      if (
+        data.year_start != null &&
+        data.year_end != null &&
+        data.year_start >= data.year_end
+      ) {
+        return false;
+      }
+      return true;
+    },
+    {
+      message: 'Year end must be greater than year start',
+      path: ['year_end'],
     }
   );
 

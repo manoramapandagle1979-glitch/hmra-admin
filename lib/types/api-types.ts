@@ -213,6 +213,20 @@ export interface ApiReport {
     targetUrl: string;
     linkedCount: number;
   }>;
+
+  // Extended classification & pricing fields
+  excerpt?: string;
+  industry?: string;
+  tags?: string[];
+  code?: string | null;
+  study_period?: string;
+  base_year?: number | null;
+  year_start?: number | null;
+  year_end?: number | null;
+  cagr?: number | null;
+  prices?: { single?: number; team?: number; enterprise?: number; dataPack?: number };
+  segmentation?: string;
+  methodology?: string;
 }
 
 export interface ApiReportWithRelations extends ApiReport {
@@ -231,6 +245,9 @@ export interface ApiReportFilters {
   category?: string;
   geography?: string;
   search?: string;
+  industry?: string;
+  year_start?: number;
+  year_end?: number;
 }
 
 export interface ApiReportsListResponse extends ApiResponse<ApiReport[]> {

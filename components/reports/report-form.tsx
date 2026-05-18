@@ -51,6 +51,7 @@ interface ReportFormProps {
 
 export function ReportForm({ report, onSubmit, onPreview, isSaving }: ReportFormProps) {
   const [keywordInput, setKeywordInput] = useState('');
+  const [tagInput, setTagInput] = useState('');
   const [categories, setCategories] = useState<Category[]>([]);
   const [isLoadingCategories, setIsLoadingCategories] = useState(true);
   const faqInputRefs = useRef<(HTMLInputElement | null)[]>([]);
@@ -91,6 +92,18 @@ export function ReportForm({ report, onSubmit, onPreview, isSaving }: ReportForm
           sections: report.sections,
           faqs: report.faqs || [],
           metadata: report.metadata,
+          excerpt: report.excerpt || '',
+          industry: report.industry || '',
+          tags: report.tags || [],
+          code: report.code || null,
+          study_period: report.study_period || '',
+          base_year: report.base_year || null,
+          year_start: report.year_start || null,
+          year_end: report.year_end || null,
+          cagr: report.cagr || null,
+          prices: report.prices || { single: 0, team: 0, enterprise: 0, dataPack: 0 },
+          segmentation: report.segmentation || '',
+          methodology: report.methodology || '',
         }
       : {
           title: '',
@@ -132,6 +145,18 @@ export function ReportForm({ report, onSubmit, onPreview, isSaving }: ReportForm
             schemaJson: '',
             robotsDirective: 'index, follow',
           },
+          excerpt: '',
+          industry: '',
+          tags: [],
+          code: null,
+          study_period: '',
+          base_year: null,
+          year_start: null,
+          year_end: null,
+          cagr: null,
+          prices: { single: 0, team: 0, enterprise: 0, dataPack: 0 },
+          segmentation: '',
+          methodology: '',
         },
   });
 
@@ -416,6 +441,235 @@ export function ReportForm({ report, onSubmit, onPreview, isSaving }: ReportForm
                 )}
               />
             </div>
+
+            <div className="space-y-2">
+              <h3 className="text-sm font-semibold">Licensing Prices</h3>
+              <p className="text-xs text-muted-foreground">
+                Single license price will also be used as the default checkout price.
+              </p>
+              <div className="grid grid-cols-2 gap-4">
+                <FormField
+                  control={form.control}
+                  name="prices.single"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Single License</FormLabel>
+                      <div className="flex items-center">
+                        <span className="inline-flex items-center px-3 rounded-l-md border border-r-0 border-input bg-muted text-sm text-muted-foreground h-9">
+                          $
+                        </span>
+                        <FormControl>
+                          <Input
+                            type="number"
+                            step="1"
+                            min="0"
+                            placeholder="0"
+                            className="rounded-l-none"
+                            {...field}
+                            onChange={e => field.onChange(parseFloat(e.target.value) || 0)}
+                          />
+                        </FormControl>
+                      </div>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                <FormField
+                  control={form.control}
+                  name="prices.team"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Team License</FormLabel>
+                      <div className="flex items-center">
+                        <span className="inline-flex items-center px-3 rounded-l-md border border-r-0 border-input bg-muted text-sm text-muted-foreground h-9">
+                          $
+                        </span>
+                        <FormControl>
+                          <Input
+                            type="number"
+                            step="1"
+                            min="0"
+                            placeholder="0"
+                            className="rounded-l-none"
+                            {...field}
+                            onChange={e => field.onChange(parseFloat(e.target.value) || 0)}
+                          />
+                        </FormControl>
+                      </div>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                <FormField
+                  control={form.control}
+                  name="prices.enterprise"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Enterprise</FormLabel>
+                      <div className="flex items-center">
+                        <span className="inline-flex items-center px-3 rounded-l-md border border-r-0 border-input bg-muted text-sm text-muted-foreground h-9">
+                          $
+                        </span>
+                        <FormControl>
+                          <Input
+                            type="number"
+                            step="1"
+                            min="0"
+                            placeholder="0"
+                            className="rounded-l-none"
+                            {...field}
+                            onChange={e => field.onChange(parseFloat(e.target.value) || 0)}
+                          />
+                        </FormControl>
+                      </div>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                <FormField
+                  control={form.control}
+                  name="prices.dataPack"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Data Pack</FormLabel>
+                      <div className="flex items-center">
+                        <span className="inline-flex items-center px-3 rounded-l-md border border-r-0 border-input bg-muted text-sm text-muted-foreground h-9">
+                          $
+                        </span>
+                        <FormControl>
+                          <Input
+                            type="number"
+                            step="1"
+                            min="0"
+                            placeholder="0"
+                            className="rounded-l-none"
+                            {...field}
+                            onChange={e => field.onChange(parseFloat(e.target.value) || 0)}
+                          />
+                        </FormControl>
+                      </div>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Market Classification */}
+        <Card>
+          <CardHeader>
+            <CardTitle>Market Classification</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <FormField
+              control={form.control}
+              name="industry"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Industry</FormLabel>
+                  <FormControl>
+                    <Input placeholder="e.g., Technology" {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+
+            <FormField
+              control={form.control}
+              name="tags"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Tags</FormLabel>
+                  <div className="flex gap-2">
+                    <Input
+                      placeholder="Add tag"
+                      value={tagInput}
+                      onChange={e => setTagInput(e.target.value)}
+                      onKeyDown={e => {
+                        if (e.key === 'Enter') {
+                          e.preventDefault();
+                          if (tagInput.trim()) {
+                            field.onChange([...(field.value || []), tagInput.trim()]);
+                            setTagInput('');
+                          }
+                        }
+                      }}
+                    />
+                    <Button
+                      type="button"
+                      variant="outline"
+                      onClick={() => {
+                        if (tagInput.trim()) {
+                          field.onChange([...(field.value || []), tagInput.trim()]);
+                          setTagInput('');
+                        }
+                      }}
+                    >
+                      Add
+                    </Button>
+                  </div>
+                  <div className="flex flex-wrap gap-2 mt-2">
+                    {field.value?.map((tag, i) => (
+                      <Badge key={i} variant="secondary">
+                        {tag}
+                        <button
+                          type="button"
+                          className="ml-2"
+                          onClick={() => {
+                            field.onChange(field.value?.filter((_, idx) => idx !== i));
+                          }}
+                        >
+                          ×
+                        </button>
+                      </Badge>
+                    ))}
+                  </div>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+
+            <div className="grid grid-cols-2 gap-4">
+              <FormField
+                control={form.control}
+                name="code"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Report Code</FormLabel>
+                    <FormControl>
+                      <Input
+                        placeholder="e.g., HC-2024-001"
+                        {...field}
+                        value={field.value || ''}
+                        onChange={e => field.onChange(e.target.value || null)}
+                      />
+                    </FormControl>
+                    <FormDescription>Optional unique report code</FormDescription>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="study_period"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Study Period</FormLabel>
+                    <FormControl>
+                      <Input placeholder="e.g., 2025-2034" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </div>
           </CardContent>
         </Card>
 
@@ -425,6 +679,98 @@ export function ReportForm({ report, onSubmit, onPreview, isSaving }: ReportForm
             <CardTitle>Market Metrics</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
+            <div className="grid grid-cols-2 gap-4">
+              <FormField
+                control={form.control}
+                name="base_year"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Base Year</FormLabel>
+                    <FormControl>
+                      <Input
+                        type="number"
+                        placeholder="2024"
+                        {...field}
+                        value={field.value ?? ''}
+                        onChange={e =>
+                          field.onChange(e.target.value ? parseInt(e.target.value) : null)
+                        }
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="cagr"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>CAGR %</FormLabel>
+                    <FormControl>
+                      <Input
+                        type="number"
+                        step="0.01"
+                        placeholder="57.54"
+                        {...field}
+                        value={field.value ?? ''}
+                        onChange={e =>
+                          field.onChange(e.target.value ? parseFloat(e.target.value) : null)
+                        }
+                      />
+                    </FormControl>
+                    <FormDescription>Decimal value e.g. 57.54 for 57.54%</FormDescription>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="year_start"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Year Start</FormLabel>
+                    <FormControl>
+                      <Input
+                        type="number"
+                        placeholder="2025"
+                        {...field}
+                        value={field.value ?? ''}
+                        onChange={e =>
+                          field.onChange(e.target.value ? parseInt(e.target.value) : null)
+                        }
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="year_end"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Year End</FormLabel>
+                    <FormControl>
+                      <Input
+                        type="number"
+                        placeholder="2034"
+                        {...field}
+                        value={field.value ?? ''}
+                        onChange={e =>
+                          field.onChange(e.target.value ? parseInt(e.target.value) : null)
+                        }
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </div>
+
             <div className="grid grid-cols-2 gap-4">
               <FormField
                 control={form.control}

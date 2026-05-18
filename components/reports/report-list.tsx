@@ -42,7 +42,7 @@ export function ReportList({
   const isAdmin = user?.role === 'admin';
 
   if (isLoading) {
-    return <TableSkeleton rows={5} columns={5} showHeader={true} showActions={true} />;
+    return <TableSkeleton rows={5} columns={8} showHeader={true} showActions={true} />;
   }
 
   if (!reports || reports.length === 0) {
@@ -61,6 +61,9 @@ export function ReportList({
             <TableHead>ID</TableHead>
             <TableHead>Title</TableHead>
             <TableHead>Category</TableHead>
+            <TableHead>Industry</TableHead>
+            <TableHead>CAGR</TableHead>
+            <TableHead>Period</TableHead>
             <TableHead>Status</TableHead>
             <TableHead>Price</TableHead>
             <TableHead>Updated</TableHead>
@@ -73,6 +76,13 @@ export function ReportList({
               <TableCell className="text-xs text-muted-foreground font-mono">{report.id}</TableCell>
               <TableCell className="font-medium max-w-xs truncate">{report.title}</TableCell>
               <TableCell>{report.category}</TableCell>
+              <TableCell>{report.industry || '—'}</TableCell>
+              <TableCell>{report.cagr != null ? report.cagr + '%' : '—'}</TableCell>
+              <TableCell>
+                {report.year_start && report.year_end
+                  ? report.year_start + '–' + report.year_end
+                  : '—'}
+              </TableCell>
               <TableCell>
                 {report.status === 'draft' &&
                 report.scheduled_publish_enabled &&
